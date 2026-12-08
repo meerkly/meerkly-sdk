@@ -8,7 +8,7 @@
 use crate::config::ClientConfig;
 use anyhow::{Context, Result};
 use meerkly_protocol::{
-    read_frame, splice, write_frame, ClientHello, ControlToClient, ControlToGateway, OpenTarget,
+    read_frame, write_frame, ClientHello, ControlToClient, ControlToGateway, OpenTarget,
     ServerHello, TargetOpened, SERVER_NAME,
 };
 use std::sync::{Arc, Mutex};
@@ -402,7 +402,7 @@ async fn serve_stream(
 
     let mut target = target;
     let mut tunnel = tokio::io::join(recv, send);
-    splice(&mut tunnel, &mut target)
+    crate::tunnel::splice(&mut tunnel, &mut target)
         .await
         .context("proxying data")?;
     Ok(())

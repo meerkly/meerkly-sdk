@@ -18,6 +18,7 @@ mod config;
 mod connection;
 mod guard;
 mod tls;
+mod tunnel;
 
 pub use config::{
     default_ca_cert_path, CaCert, ClientConfig, DEFAULT_CONNECT_TIMEOUT, DEFAULT_GATEWAY_ADDRESSES,
